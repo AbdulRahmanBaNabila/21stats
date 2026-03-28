@@ -1,0 +1,51 @@
+# Experiment 2 — Learning Under the Influence
+# RL agent plays alongside up to 5 random/basic-strategy/HiLo players.
+
+experiment: 2
+name: "learning_under_influence"
+description: >
+  RL agent sits at a table with additional players whose playing styles
+  (random, basic strategy, HiLo counter) may perturb the shoe dynamics
+  and therefore the RL agent's learned policy.
+
+env:
+  num_decks: 6
+  penetration: 0.75
+  hit_soft_17: true
+  blackjack_payout: 1.5
+  max_splits: 3
+
+training:
+  episodes: 10_000_000
+  eval_every: 100_000
+  seed: 42
+
+# RL agent under study (repeated for each side-player configuration)
+rl_agent:
+  name: q_learning
+  alpha: 0.1
+  gamma: 0.99
+  epsilon_start: 1.0
+  epsilon_end: 0.05
+  epsilon_decay: 0.9999995
+
+# Side-player configurations to sweep over
+side_player_configs:
+  - label: "no_extras"
+    num_side_players: 0
+
+  - label: "1_random"
+    num_side_players: 1
+    side_player_type: random
+
+  - label: "3_basic"
+    num_side_players: 3
+    side_player_type: basic_strategy
+
+  - label: "5_mixed"
+    num_side_players: 5
+    side_player_types: [random, basic_strategy, hilo, basic_strategy, random]
+
+  - label: "5_hilo"
+    num_side_players: 5
+    side_player_type: hilo

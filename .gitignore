@@ -1,0 +1,101 @@
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+
+# ── Virtual environments & conda ──────────────────────────────────────────────
+.env
+.venv
+env/
+venv/
+ENV/
+# Do NOT commit the conda env itself — use environment.yml to reproduce it.
+# If you pin the env locally with conda-pack, exclude the archive too.
+*.tar.gz
+
+# ── macOS / Apple Silicon specific ───────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Icon?
+*.icloud
+# Quarantine / extended attribute sidecar files (arm64 Gatekeeper artefacts)
+*.xattr
+
+# ── Architecture-specific compiled extensions ─────────────────────────────────
+# Cython / C extensions compiled for a specific arch (arm64 vs x86_64)
+*.so
+*.dylib
+*.dll
+*.pyd
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ── Jupyter ───────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+notebooks/.ipynb_checkpoints/
+# Keep committed notebooks clean — strip output before committing.
+# (use nbstripout: pip install nbstripout && nbstripout --install)
+
+# ── Experiment outputs (large / machine-generated) ────────────────────────────
+
+# Raw episode logs — hundreds of MB per run, fully reproducible.
+logs/
+
+# Saved model weights — arch-specific pickle files, can be large.
+results/**/*.pkl
+results/**/*.npz
+results/**/*.pt
+results/**/*.h5
+
+# All plots — fully reproducible from logs with: python main.py --plot --experiment N
+# This covers all subdirectories: individual/, subplots/, combined/
+results/**/plots/
+
+# Episode CSV files inside results/ — these do not exist by design
+# (episodes.csv lives in logs/, not results/) but guard anyway.
+results/**/episodes.csv
+results/**/accuracy_curve.csv
+
+# Keep small human-readable result summaries — strategy tables + accuracy scores.
+# These are the only committed artefacts from a training run.
+!results/**/*.txt
+results/**/*.csv
+!results/**/strategy_hard.csv
+!results/**/strategy_soft.csv
+
+# ── Profiling & benchmarking artefacts ────────────────────────────────────────
+*.prof
+*.lprof
+*.cprof
+*.pstats
+*.memray
+
+# ── IDE / editor ─────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.cursor/
+
+# ── Testing ───────────────────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ── Secrets / credentials ─────────────────────────────────────────────────────
+.env
+.env.*
+*.pem
+*.key
+secrets.yaml
+secrets.yml

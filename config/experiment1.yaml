@@ -1,0 +1,69 @@
+# Experiment 1 — Basic Strategy Validation
+# All RL methods race to recover the known basic-strategy ground truth.
+
+experiment: 1
+name: "basic_strategy_validation"
+description: >
+  Single-player, no card counting.
+  State: (dealer_upcard, player_total, usable_ace).
+  Actions: Stand, Hit, Double, Split.
+  Compare multiple RL methods against basic strategy.
+
+# ── Blackjack environment ──────────────────────────────────────────────────────
+env:
+  num_decks: 6
+  penetration: 0.75          # cut card at 75% of shoe
+  hit_soft_17: true          # dealer hits soft 17 (H17)
+  blackjack_payout: 1.5
+  max_splits: 3
+
+# ── Training ──────────────────────────────────────────────────────────────────
+training:
+  episodes: 5_000_000        # per method; override with --episodes CLI flag
+  eval_every: 50_000         # log a summary checkpoint every N episodes
+  seed: 42
+
+# ── Agents to run ─────────────────────────────────────────────────────────────
+agents:
+  - name: q_learning
+    alpha: 0.1
+    gamma: 0.99
+    epsilon_start: 1.0
+    epsilon_end: 0.05
+    epsilon_decay: 0.9999995
+
+  - name: double_q_learning
+    alpha: 0.1
+    gamma: 0.99
+    epsilon_start: 1.0
+    epsilon_end: 0.05
+    epsilon_decay: 0.9999995
+
+  - name: sarsa
+    alpha: 0.1
+    gamma: 0.99
+    epsilon_start: 1.0
+    epsilon_end: 0.05
+    epsilon_decay: 0.9999995
+
+  - name: expected_sarsa
+    alpha: 0.1
+    gamma: 0.99
+    epsilon_start: 1.0
+    epsilon_end: 0.05
+    epsilon_decay: 0.9999995
+
+  - name: monte_carlo
+    gamma: 0.99
+    epsilon_start: 1.0
+    epsilon_end: 0.05
+    epsilon_decay: 0.9999995
+    first_visit: true
+
+  - name: td_lambda
+    alpha: 0.1
+    gamma: 0.99
+    lambda_: 0.9
+    epsilon_start: 1.0
+    epsilon_end: 0.05
+    epsilon_decay: 0.9999995

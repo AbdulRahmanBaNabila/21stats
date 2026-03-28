@@ -1,0 +1,56 @@
+# Experiment 3 — State / Action Expansion
+# Three agent archetypes with progressively richer state + action spaces.
+
+experiment: 3
+name: "state_action_expansion"
+description: >
+  Agent A: basic state, hit/stand/split/double only, starts from basic strategy.
+  Agent B: basic state + true count (HiLo), flat-bet, same play actions.
+  Agent C: basic state + true count, bet adjustment (2x–10x) as extra action.
+
+env:
+  num_decks: 6
+  penetration: 0.75
+  hit_soft_17: true
+  blackjack_payout: 1.5
+  max_splits: 3
+
+training:
+  episodes: 10_000_000
+  eval_every: 100_000
+  seed: 42
+
+agents:
+  - id: agent_a
+    label: "BasicState_NoCount"
+    use_count: false
+    bet_adjustment: false
+    init_from_basic_strategy: true
+    alpha: 0.05
+    gamma: 0.99
+    epsilon_start: 0.3      # starts near basic strategy → less exploration needed
+    epsilon_end: 0.02
+    epsilon_decay: 0.9999998
+
+  - id: agent_b
+    label: "BasicState_HiLo_FlatBet"
+    use_count: true
+    bet_adjustment: false
+    init_from_basic_strategy: true
+    alpha: 0.05
+    gamma: 0.99
+    epsilon_start: 0.3
+    epsilon_end: 0.02
+    epsilon_decay: 0.9999998
+
+  - id: agent_c
+    label: "BasicState_HiLo_BetAdjust"
+    use_count: true
+    bet_adjustment: true
+    bet_multipliers: [1, 2, 4, 6, 8, 10]   # available bet sizes
+    init_from_basic_strategy: true
+    alpha: 0.05
+    gamma: 0.99
+    epsilon_start: 0.3
+    epsilon_end: 0.02
+    epsilon_decay: 0.9999998
